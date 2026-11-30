@@ -14,22 +14,35 @@ import java.nio.file.Path;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class AdminDashboardRouteTest {
+
     @Test
     void registersTheOverviewRouteOnTheLibraryServer() throws Exception {
-        HttpServer server = LibraryServer.createServer(0, Path.of("..", "frontend"), new SessionManager());
+        HttpServer server = LibraryServer.createServer(
+                0,
+                Path.of("..", "frontend"),
+                new SessionManager()
+        );
+
         server.start();
+
         try {
-            String host = server.getAddress().getAddress().getHostAddress();
+            String host = "127.0.0.1";
+
             HttpRequest request = HttpRequest.newBuilder(
-                    URI.create("http://" + host + ":" + server.getAddress().getPort() + "/api/admin/overview")
+                    URI.create("http://" + host + ":" +
+                            server.getAddress().getPort() +
+                            "/api/admin/overview")
             ).GET().build();
 
             HttpResponse<String> response = HttpClient.newHttpClient()
                     .send(request, HttpResponse.BodyHandlers.ofString());
 
             assertEquals(401, response.statusCode());
-            assertEquals("application/json; charset=utf-8", response.headers()
-                    .firstValue("Content-Type").orElse(""));
+            assertEquals(
+                    "application/json; charset=utf-8",
+                    response.headers().firstValue("Content-Type").orElse("")
+            );
+
         } finally {
             server.stop(0);
         }
@@ -37,20 +50,32 @@ class AdminDashboardRouteTest {
 
     @Test
     void registersTheStudentApiOnTheLibraryServer() throws Exception {
-        HttpServer server = LibraryServer.createServer(0, Path.of("..", "frontend"), new SessionManager());
+        HttpServer server = LibraryServer.createServer(
+                0,
+                Path.of("..", "frontend"),
+                new SessionManager()
+        );
+
         server.start();
+
         try {
-            String host = server.getAddress().getAddress().getHostAddress();
+            String host = "127.0.0.1";
+
             HttpRequest request = HttpRequest.newBuilder(
-                    URI.create("http://" + host + ":" + server.getAddress().getPort() + "/api/student/dashboard")
+                    URI.create("http://" + host + ":" +
+                            server.getAddress().getPort() +
+                            "/api/student/dashboard")
             ).GET().build();
 
             HttpResponse<String> response = HttpClient.newHttpClient()
                     .send(request, HttpResponse.BodyHandlers.ofString());
 
             assertEquals(401, response.statusCode());
-            assertEquals("application/json; charset=utf-8", response.headers()
-                    .firstValue("Content-Type").orElse(""));
+            assertEquals(
+                    "application/json; charset=utf-8",
+                    response.headers().firstValue("Content-Type").orElse("")
+            );
+
         } finally {
             server.stop(0);
         }
