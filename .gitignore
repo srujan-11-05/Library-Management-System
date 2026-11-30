@@ -1,0 +1,15 @@
+# Java build output
+*.class
+target/
+out/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

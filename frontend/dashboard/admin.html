@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17172f">
+    <meta name="description" content="Administrator workspace for the Library Management System.">
+    <title>Admin Dashboard | Library Management System</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="/css/admin-dashboard.css">
+    <script src="/pwa.js" defer></script>
+    <script src="/js/admin-dashboard.js" defer></script>
+</head>
+<body class="admin-dashboard-page" data-dashboard-role="admin">
+    <div class="admin-layout">
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <a class="brand admin-brand" href="/" aria-label="Library Management System home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M5 7.5A2.5 2.5 0 0 1 7.5 5H15v20H7.5A2.5 2.5 0 0 0 5 27.5v-20Z" fill="currentColor" opacity=".68"/>
+                        <path d="M27 7.5A2.5 2.5 0 0 0 24.5 5H17v20h7.5a2.5 2.5 0 0 1 2.5 2.5v-20Z" fill="currentColor"/>
+                        <path d="M16 8v17" stroke="#fff" stroke-linecap="round" stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span class="brand-name">Library <span>Management System</span></span>
+            </a>
+
+            <div class="sidebar-label">WORKSPACE</div>
+            <nav class="admin-nav" aria-label="Admin dashboard sections">
+                <button class="admin-nav-link is-active" type="button" data-section-link="overview">
+                    <span class="nav-icon" aria-hidden="true">⌂</span> Overview
+                </button>
+                <button class="admin-nav-link" type="button" data-section-link="books">
+                    <span class="nav-icon" aria-hidden="true">▤</span> Books
+                </button>
+                <button class="admin-nav-link" type="button" data-section-link="students">
+                    <span class="nav-icon" aria-hidden="true">♙</span> Students
+                </button>
+                <button class="admin-nav-link" type="button" data-section-link="circulation">
+                    <span class="nav-icon" aria-hidden="true">↔</span> Issue &amp; return
+                </button>
+                <button class="admin-nav-link" type="button" data-section-link="fines">
+                    <span class="nav-icon" aria-hidden="true">₹</span> Fines
+                </button>
+                <button class="admin-nav-link" type="button" data-section-link="notifications">
+                    <span class="nav-icon" aria-hidden="true">✉</span> Notifications
+                </button>
+                <button class="admin-nav-link" type="button" data-section-link="settings">
+                    <span class="nav-icon" aria-hidden="true">⚙</span> Library Settings
+                </button>
+            </nav>
+
+            <div class="sidebar-label sidebar-label-account">ACCOUNT</div>
+            <button class="admin-nav-link" type="button" data-section-link="profile">
+                <span class="nav-icon" aria-hidden="true">⚙</span> Admin profile
+            </button>
+            <div class="sidebar-bottom">
+                <div class="sidebar-user">
+                    <span class="sidebar-avatar" data-avatar-initials>AD</span>
+                    <span class="sidebar-user-copy">
+                        <strong data-sidebar-name>Administrator</strong>
+                        <small>Library admin</small>
+                    </span>
+                </div>
+                <button class="sidebar-signout" type="button" data-logout>
+                    <span aria-hidden="true">↪</span> Sign out
+                </button>
+            </div>
+        </aside>
+        <button class="sidebar-overlay" type="button" data-sidebar-overlay aria-label="Close dashboard menu"></button>
+
+        <div class="admin-main-column">
+            <header class="admin-topbar">
+                <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar"
+                        aria-expanded="false" aria-label="Open dashboard menu">☰</button>
+                <div class="admin-breadcrumb">
+                    <span>Library workspace</span><span aria-hidden="true">/</span>
+                    <strong data-current-section-title>Overview</strong>
+                </div>
+                <div class="admin-topbar-right">
+                    <span class="admin-live-label"><span aria-hidden="true"></span> Admin workspace</span>
+                    <button class="admin-profile-shortcut" type="button" data-section-link="profile"
+                            aria-label="Open admin profile">
+                        <span class="sidebar-avatar" data-avatar-initials>AD</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                <div class="dashboard-alert" data-dashboard-alert role="status" aria-live="polite" hidden></div>
+
+                <section class="admin-section is-visible" id="section-overview" data-section="overview">
+                    <div class="page-heading">
+                        <div>
+                            <span class="eyebrow eyebrow-light">LIBRARY AT A GLANCE</span>
+                            <h1>Welcome, <span data-display-name>Administrator</span></h1>
+                            <p>Here’s what’s happening across your library today.</p>
+                        </div>
+                        <span class="today-chip" data-today></span>
+                    </div>
+                    <div class="stat-grid" aria-label="Library overview">
+                        <article class="stat-card stat-books">
+                            <span class="stat-icon" aria-hidden="true">▤</span>
+                            <span class="stat-label">Total book copies</span>
+                            <strong data-stat="totalBooks">—</strong>
+                            <small>In the active catalogue</small>
+                        </article>
+                        <article class="stat-card stat-available">
+                            <span class="stat-icon" aria-hidden="true">✓</span>
+                            <span class="stat-label">Available copies</span>
+                            <strong data-stat="availableBooks">—</strong>
+                            <small>Ready to be borrowed</small>
+                        </article>
+                        <article class="stat-card stat-issued">
+                            <span class="stat-icon" aria-hidden="true">↗</span>
+                            <span class="stat-label">Currently issued</span>
+                            <strong data-stat="issuedBooks">—</strong>
+                            <small>Active loans</small>
+                        </article>
+                        <article class="stat-card stat-students">
+                            <span class="stat-icon" aria-hidden="true">♙</span>
+                            <span class="stat-label">Registered students</span>
+                            <strong data-stat="registeredStudents">—</strong>
+                            <small>All account statuses</small>
+                        </article>
+                        <article class="stat-card stat-overdue">
+                            <span class="stat-icon" aria-hidden="true">!</span>
+                            <span class="stat-label">Overdue books</span>
+                            <strong data-stat="overdueBooks">—</strong>
+                            <small>Need a return follow-up</small>
+                        </article>
+                    </div>
+                    <div class="overview-lower-grid">
+                        <article class="panel-card welcome-panel">
+                            <span class="welcome-book-art" aria-hidden="true">▤</span>
+                            <span class="eyebrow eyebrow-light">YOUR LIBRARY, IN SYNC</span>
+                            <h2>Make every library day a little easier.</h2>
+                            <p>Keep your catalogue tidy, loans on track, and students supported from one calm workspace.</p>
+                            <button class="text-action" type="button" data-go-section="circulation">Manage book loans <span aria-hidden="true">→</span></button>
+                        </article>
+                        <article class="panel-card quick-actions">
+                            <div class="panel-heading">
+                                <div><span class="eyebrow eyebrow-light">GET STARTED</span><h2>Quick actions</h2></div>
+                            </div>
+                            <button type="button" class="quick-action" data-open-book>
+                                <span class="quick-action-icon">＋</span><span><strong>Add a book</strong><small>Grow your catalogue</small></span><span aria-hidden="true">→</span>
+                            </button>
+                            <button type="button" class="quick-action" data-go-section="circulation">
+                                <span class="quick-action-icon quick-action-green">↔</span><span><strong>Issue a book</strong><small>Record a new loan</small></span><span aria-hidden="true">→</span>
+                            </button>
+                            <button type="button" class="quick-action" data-go-section="notifications">
+                                <span class="quick-action-icon quick-action-blue">✉</span><span><strong>Queue a notification</strong><small>Save a student message</small></span><span aria-hidden="true">→</span>
+                            </button>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="admin-section" id="section-books" data-section="books" hidden>
+                    <div class="page-heading">
+                        <div><span class="eyebrow eyebrow-light">COLLECTION</span><h1>Book management</h1><p>Add, find and maintain the library catalogue.</p></div>
+                        <button class="button button-primary dashboard-primary" type="button" data-open-book><span>Add a book</span><span aria-hidden="true">＋</span></button>
+                    </div>
+                    <div class="panel-card data-panel">
+                        <div class="table-toolbar">
+                            <label class="table-search"><span aria-hidden="true">⌕</span><input type="search" data-book-search placeholder="Search title, author, ISBN…" aria-label="Search books"></label>
+                            <label class="archive-filter"><input type="checkbox" data-show-archived> Show archived</label>
+                        </div>
+                        <div class="table-scroll">
+                            <table><thead><tr><th>Book</th><th>ISBN</th><th>Copies</th><th>Available</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+                                <tbody data-books-rows><tr><td colspan="6" class="table-empty">Loading books…</td></tr></tbody>
+                            </table>
+                        </div>
+                        <p class="table-note">Archiving hides a book from normal searches and preserves all loan history. Permanent deletion is only offered for archived books with no issue records.</p>
+                    </div>
+                </section>
+
+                <section class="admin-section" id="section-students" data-section="students" hidden>
+                    <div class="page-heading">
+                        <div><span class="eyebrow eyebrow-light">READERS</span><h1>Student management</h1><p>Search student records and manage account access.</p></div>
+                        <button class="button button-primary dashboard-primary" type="button" data-open-student>
+                            <span aria-hidden="true">+</span><span>Add Student</span>
+                        </button>
+                    </div>
+                    <div class="panel-card data-panel">
+                        <div class="table-toolbar">
+                            <label class="table-search"><span aria-hidden="true">⌕</span><input type="search" data-student-search placeholder="Search name, USN or email…" aria-label="Search students"></label>
+                            <span class="toolbar-hint">Update account status to control sign-in and borrowing.</span>
+                        </div>
+                        <div class="table-scroll">
+                            <table><thead><tr><th>Student</th><th>USN</th><th>Email</th><th>Phone</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+                                <tbody data-students-rows><tr><td colspan="6" class="table-empty">Loading students…</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-section" id="section-circulation" data-section="circulation" hidden>
+                    <div class="page-heading"><div><span class="eyebrow eyebrow-light">LOANS</span><h1>Issue &amp; return</h1><p>Keep active loans, due dates and returns in view.</p></div></div>
+                    <div class="circulation-layout">
+                        <form class="panel-card issue-form" data-issue-form>
+                            <div class="panel-heading"><div><span class="eyebrow eyebrow-light">NEW LOAN</span><h2>Issue a book</h2></div></div>
+                            <label class="form-label" for="issue-student">Student</label>
+                            <select class="form-control" id="issue-student" name="studentId" required><option value="">Select an active student</option></select>
+                            <label class="form-label" for="issue-book">Book</label>
+                            <select class="form-control" id="issue-book" name="bookId" required><option value="">Select an available book</option></select>
+                            <label class="form-label" for="issue-due-date">Due date</label>
+                            <input class="form-control" id="issue-due-date" name="dueDate" type="date" required>
+                            <button class="button button-primary dashboard-primary" type="submit"><span>Record issue</span><span aria-hidden="true">→</span></button>
+                        </form>
+                        <div class="panel-card data-panel issue-records">
+                            <div class="panel-heading panel-heading-spread">
+                                <div><span class="eyebrow eyebrow-light">CIRCULATION HISTORY</span><h2>Issue records</h2></div>
+                                <label class="table-search compact-search"><span aria-hidden="true">⌕</span><input type="search" data-issue-search placeholder="Search loans…" aria-label="Search issue records"></label>
+                            </div>
+                            <div class="table-scroll">
+                                <table><thead><tr><th>Book / Student</th><th>Issued</th><th>Due</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+                                    <tbody data-issues-rows><tr><td colspan="5" class="table-empty">Loading issue records…</td></tr></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-section" id="section-fines" data-section="fines" hidden>
+                    <div class="page-heading"><div><span class="eyebrow eyebrow-light">PAYMENTS</span><h1>Fine management</h1><p>Review overdue fines, record payments and inspect payment history.</p></div></div>
+                    <div class="panel-card data-panel">
+                        <div class="table-scroll">
+                            <table><thead><tr><th>Student / Book</th><th>Days overdue</th><th>Fine</th><th>Paid</th><th>Balance</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+                                <tbody data-fines-rows><tr><td colspan="7" class="table-empty">Loading fines…</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-section" id="section-notifications" data-section="notifications" hidden>
+                    <div class="page-heading"><div><span class="eyebrow eyebrow-light">MESSAGING</span><h1>Email notifications</h1><p>Review and queue notification records saved in PostgreSQL.</p></div></div>
+                    <div class="smtp-status-banner" data-smtp-status role="status">
+                        <span class="smtp-status-icon" aria-hidden="true">✉</span>
+                        <span><strong>SMTP delivery is not enabled yet.</strong><small>Messages created here are saved as Pending. Nothing is sent or marked Sent in this dashboard phase.</small></span>
+                    </div>
+                    <div class="notification-layout">
+                        <form class="panel-card notification-form" data-notification-form>
+                            <div class="panel-heading"><div><span class="eyebrow eyebrow-light">SAVE A MESSAGE</span><h2>New notification</h2></div></div>
+                            <label class="form-label" for="notification-student">Student</label>
+                            <select class="form-control" id="notification-student" required><option value="">Select a student</option></select>
+                            <label class="form-label" for="notification-issue">Related issue (optional)</label>
+                            <select class="form-control" id="notification-issue"><option value="">No issue selected</option></select>
+                            <label class="form-label" for="notification-type">Type</label>
+                            <select class="form-control" id="notification-type" required>
+                                <option value="due_reminder">Due-date reminder</option>
+                                <option value="overdue">Overdue</option>
+                                <option value="fine_notice">Fine notice</option>
+                                <option value="general">General</option>
+                            </select>
+                            <label class="form-label" for="notification-subject">Subject</label>
+                            <input class="form-control" id="notification-subject" maxlength="250" required>
+                            <label class="form-label" for="notification-body">Message</label>
+                            <textarea class="form-control notification-body-input" id="notification-body" maxlength="10000" rows="5" required></textarea>
+                            <button class="button button-primary dashboard-primary" type="submit"><span>Save as pending</span><span aria-hidden="true">→</span></button>
+                        </form>
+                        <div class="panel-card data-panel notification-records">
+                            <div class="panel-heading panel-heading-spread">
+                                <div><span class="eyebrow eyebrow-light">POSTGRESQL RECORDS</span><h2>Notification history</h2></div>
+                                <label class="sr-only" for="notification-filter">Filter notifications</label>
+                                <select class="form-control status-filter" id="notification-filter" data-notification-filter>
+                                    <option value="">All statuses</option><option value="pending">Pending</option><option value="sent">Sent</option><option value="failed">Failed</option>
+                                </select>
+                            </div>
+                            <div class="table-scroll">
+                                <table><thead><tr><th>Recipient / Subject</th><th>Type</th><th>Scheduled</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+                                    <tbody data-notifications-rows><tr><td colspan="5" class="table-empty">Loading notifications…</td></tr></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-section" id="section-settings" data-section="settings" hidden>
+                    <div class="page-heading"><div><span class="eyebrow eyebrow-light">LIBRARY POLICY</span><h1>Library Settings</h1><p>Configure the daily fine amount used by automatic overdue fine generation.</p></div></div>
+                    <div class="fine-rate-panel panel-card">
+                        <div>
+                            <span class="eyebrow eyebrow-light">OVERDUE POLICY</span>
+                            <h2>Daily fine rate</h2>
+                            <p>Current rate: <strong data-daily-rate-display>Loading…</strong></p>
+                            <p>A rate of ₹0.00 prevents new fines from accruing. Existing fines and payment history are left unchanged.</p>
+                        </div>
+                        <form data-fine-rate-form class="fine-rate-form">
+                            <label class="sr-only" for="daily-fine-rate">Daily fine rate in INR</label>
+                            <span class="currency-prefix" aria-hidden="true">₹</span>
+                            <input id="daily-fine-rate" class="form-control" type="number" min="0" max="99999999.99"
+                                   step="0.01" placeholder="Not set" required>
+                            <button class="button button-primary dashboard-primary" type="submit"><span>Save rate</span></button>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="admin-section" id="section-profile" data-section="profile" hidden>
+                    <div class="page-heading"><div><span class="eyebrow eyebrow-light">ACCOUNT</span><h1>Admin profile</h1><p>Update the contact details associated with your administrator account.</p></div></div>
+                    <form class="panel-card profile-form" data-profile-form>
+                        <div class="panel-heading"><div><span class="eyebrow eyebrow-light">YOUR DETAILS</span><h2>Profile information</h2></div></div>
+                        <div class="profile-fields">
+                            <div class="form-field"><label class="form-label" for="admin-full-name">Full name</label><input class="form-control" id="admin-full-name" maxlength="150" required></div>
+                            <div class="form-field"><label class="form-label" for="admin-username">Username</label><input class="form-control" id="admin-username" maxlength="80" required></div>
+                            <div class="form-field"><label class="form-label" for="admin-email">Email</label><input class="form-control" id="admin-email" type="email" maxlength="254" required></div>
+                        </div>
+                        <p class="table-note">Password changes are not part of this profile form.</p>
+                        <button class="button button-primary dashboard-primary" type="submit"><span>Save profile</span><span aria-hidden="true">→</span></button>
+                    </form>
+                </section>
+            </main>
+            <footer class="admin-footer"><span>© <span data-current-year>2026</span> Library Management System</span><span>Read. Learn. Grow.</span></footer>
+        </div>
+    </div>
+
+    <dialog class="dashboard-dialog" id="book-dialog">
+        <form data-book-form>
+            <div class="dialog-heading"><div><span class="eyebrow eyebrow-light">CATALOGUE</span><h2 data-book-dialog-title>Add a book</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div>
+            <input type="hidden" name="bookId">
+            <div class="dialog-fields">
+                <label class="form-field"><span class="form-label">Title</span><input class="form-control" name="title" maxlength="250" required></label>
+                <label class="form-field"><span class="form-label">Author</span><input class="form-control" name="author" maxlength="200" required></label>
+                <label class="form-field"><span class="form-label">ISBN (optional)</span><input class="form-control" name="isbn" maxlength="20"></label>
+                <label class="form-field"><span class="form-label">Publisher</span><input class="form-control" name="publisher" maxlength="200"></label>
+                <label class="form-field"><span class="form-label">Category</span><input class="form-control" name="category" maxlength="100"></label>
+                <label class="form-field"><span class="form-label">Publication year</span><input class="form-control" name="publicationYear" type="number" min="1000" max="2100"></label>
+                <label class="form-field"><span class="form-label">Total copies</span><input class="form-control" name="totalCopies" type="number" min="1" max="10000" value="1" required></label>
+            </div>
+            <div class="dialog-actions"><button class="button button-outline" type="button" data-close-dialog>Cancel</button><button class="button button-primary dashboard-primary" type="submit"><span>Save book</span></button></div>
+        </form>
+    </dialog>
+
+    <dialog class="dashboard-dialog" id="student-dialog">
+        <form data-student-form>
+            <div class="dialog-heading"><div><span class="eyebrow eyebrow-light">STUDENT ACCOUNT</span><h2>Edit student</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div>
+            <input type="hidden" name="studentId">
+            <div class="dialog-fields">
+                <label class="form-field"><span class="form-label">Full name</span><input class="form-control" name="fullName" maxlength="150" required></label>
+                <label class="form-field"><span class="form-label">USN</span><input class="form-control" name="usn" maxlength="40" required></label>
+                <label class="form-field"><span class="form-label">Email</span><input class="form-control" name="email" type="email" maxlength="254" required></label>
+                <label class="form-field"><span class="form-label">Phone</span><input class="form-control" name="phoneNumber" maxlength="30" required></label>
+                <label class="form-field"><span class="form-label">Account status</span><select class="form-control" name="accountStatus"><option value="active">Active</option><option value="inactive">Inactive</option><option value="suspended">Suspended</option></select></label>
+            </div>
+            <div class="dialog-actions"><button class="button button-outline" type="button" data-close-dialog>Cancel</button><button class="button button-primary dashboard-primary" type="submit"><span>Save changes</span></button></div>
+        </form>
+    </dialog>
+
+    <dialog class="dashboard-dialog compact-dialog" id="student-password-reset-dialog">
+        <form data-student-password-reset-form>
+            <div class="dialog-heading"><div><span class="eyebrow eyebrow-light">STUDENT ACCOUNT</span><h2>Reset student password</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div>
+            <input type="hidden" name="studentId">
+            <label class="form-field"><span class="form-label">New Password</span><input class="form-control" name="newPassword" type="password" minlength="8" maxlength="1024" autocomplete="new-password" required></label>
+            <label class="form-field"><span class="form-label">Confirm New Password</span><input class="form-control" name="confirmNewPassword" type="password" minlength="8" maxlength="1024" autocomplete="new-password" required></label>
+            <div class="dialog-actions"><button class="button button-outline" type="button" data-close-dialog>Cancel</button><button class="button button-primary dashboard-primary" type="submit"><span>Reset password</span></button></div>
+        </form>
+    </dialog>
+
+    <dialog class="dashboard-dialog" id="student-create-dialog">
+        <form data-student-create-form>
+            <div class="dialog-heading"><div><span class="eyebrow eyebrow-light">NEW READER</span><h2>Register student</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div>
+            <div class="dialog-fields">
+                <label class="form-field"><span class="form-label">Full Name</span><input class="form-control" name="fullName" maxlength="150" autocomplete="name" required></label>
+                <label class="form-field"><span class="form-label">USN</span><input class="form-control" name="usn" maxlength="40" autocomplete="off" required></label>
+                <label class="form-field"><span class="form-label">Email</span><input class="form-control" name="email" type="email" maxlength="254" autocomplete="email" required></label>
+                <label class="form-field"><span class="form-label">Phone Number</span><input class="form-control" name="phoneNumber" type="tel" maxlength="30" autocomplete="tel" required></label>
+                <label class="form-field"><span class="form-label">Password</span><input class="form-control" name="password" type="password" minlength="8" maxlength="1024" autocomplete="new-password" required></label>
+            </div>
+            <div class="dialog-actions"><button class="button button-outline" type="button" data-close-dialog>Cancel</button><button class="button button-primary dashboard-primary" type="submit"><span>Register student</span></button></div>
+        </form>
+    </dialog>
+
+    <dialog class="dashboard-dialog compact-dialog" id="payment-dialog">
+        <form data-payment-form>
+            <div class="dialog-heading"><div><span class="eyebrow eyebrow-light">FINE PAYMENT</span><h2>Record payment</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div>
+            <input type="hidden" name="fineId">
+            <p class="dialog-hint" data-payment-balance></p>
+            <label class="form-field"><span class="form-label">Amount paid</span><input class="form-control" name="amount" type="number" min="0.01" step="0.01" required></label>
+            <label class="form-field"><span class="form-label">Payment method</span><select class="form-control" name="paymentMethod"><option value="cash">Cash</option><option value="bank_transfer">Bank transfer</option><option value="card">Card</option><option value="other">Other</option></select></label>
+            <div class="dialog-actions"><button class="button button-outline" type="button" data-close-dialog>Cancel</button><button class="button button-primary dashboard-primary" type="submit"><span>Record payment</span></button></div>
+        </form>
+    </dialog>
+
+    <dialog class="dashboard-dialog" id="history-dialog">
+        <div class="dialog-heading"><div><span class="eyebrow eyebrow-light">PAYMENT LEDGER</span><h2>Fine payment history</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div>
+        <div class="table-scroll history-scroll"><table><thead><tr><th>Payment ID</th><th>Fine ID</th><th>Amount</th><th>Payment date</th><th>Method</th></tr></thead><tbody data-payment-history></tbody></table></div>
+        <div class="dialog-actions"><button class="button button-outline" type="button" data-close-dialog>Close</button></div>
+    </dialog>
+
+    <dialog class="dashboard-dialog compact-dialog" id="notification-detail-dialog">
+        <div class="dialog-heading"><div><span class="eyebrow eyebrow-light">SAVED NOTIFICATION</span><h2 data-notification-detail-subject></h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div>
+        <p class="notification-detail-meta" data-notification-detail-meta></p>
+        <div class="notification-detail-body" data-notification-detail-body></div>
+        <div class="dialog-actions">
+            <button class="button button-primary" type="button" data-send-notification hidden>Send Test Email</button>
+            <button class="button button-outline" type="button" data-close-dialog>Close</button>
+        </div>
+    </dialog>
+</body>
+</html>

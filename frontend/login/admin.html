@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17172f">
+    <meta name="description" content="Sign in to the Library Management System as an administrator.">
+    <title>Admin Login | Library Management System</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <script src="/pwa.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+</head>
+<body class="auth-page">
+    <header class="auth-topbar">
+        <div class="container auth-topbar-inner">
+            <a class="brand auth-brand" href="/" aria-label="Library Management System home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none"><path d="M5 7.5A2.5 2.5 0 0 1 7.5 5H15v20H7.5A2.5 2.5 0 0 0 5 27.5v-20Z" fill="currentColor" opacity=".68"/><path d="M27 7.5A2.5 2.5 0 0 0 24.5 5H17v20h7.5a2.5 2.5 0 0 1 2.5 2.5v-20Z" fill="currentColor"/><path d="M16 8v17" stroke="#fff" stroke-linecap="round" stroke-width="1.5"/></svg>
+                </span>
+                <span class="brand-name">Library <span>Management System</span></span>
+            </a>
+            <a class="auth-home-link" href="/login/"><span aria-hidden="true">←</span> Choose sign-in</a>
+        </div>
+    </header>
+
+    <main class="container auth-main">
+        <section class="auth-panel" aria-labelledby="login-title">
+            <aside class="auth-aside">
+                <span class="aside-orbit aside-orbit-one" aria-hidden="true"></span>
+                <span class="aside-orbit aside-orbit-two" aria-hidden="true"></span>
+                <span class="aside-emblem" aria-hidden="true">
+                    <svg viewBox="0 0 88 88" fill="none">
+                        <path d="M17 20.5A6.5 6.5 0 0 1 23.5 14H43v50H23.5a6.5 6.5 0 0 0-6.5 6.5v-50Z" stroke="currentColor" stroke-width="2.5"/>
+                        <path d="M71 20.5a6.5 6.5 0 0 0-6.5-6.5H49v50h15.5a6.5 6.5 0 0 1 6.5 6.5v-50Z" stroke="currentColor" stroke-width="2.5"/>
+                        <path d="M44 21v43" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+                        <path d="M27 29h9M27 37h9M53 29h8M53 37h8" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+                    </svg>
+                </span>
+                <span class="aside-kicker">Library team</span>
+                <h2>Every great library starts with people who care.</h2>
+                <p>Sign in to keep your collection organised and your readers supported.</p>
+                <span class="aside-footer">Thoughtful tools for your everyday work</span>
+            </aside>
+
+            <div class="auth-form-side">
+                <div class="auth-form-heading">
+                    <span class="role-badge role-badge-admin">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 3.5 5v4.3c0 4 2.8 6.7 6.5 8.2 3.7-1.5 6.5-4.2 6.5-8.2V5L10 2.5Z" stroke="currentColor" stroke-width="1.4"/><path d="M10 7v6M7 10h6" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"/></svg>
+                        Administrator
+                    </span>
+                    <h1 id="login-title">Welcome back</h1>
+                    <p>Enter your admin account details to continue.</p>
+                </div>
+
+                <form class="auth-form" data-auth-form data-role="admin" action="/api/auth/admin/login" method="post">
+                    <div class="form-field">
+                        <label class="form-label" for="identifier">Username or Email</label>
+                        <input class="form-control auth-input" id="identifier" name="identifier" type="text"
+                               autocomplete="username" autocapitalize="none" spellcheck="false"
+                               maxlength="254" placeholder="Enter your username or email" required>
+                    </div>
+                    <div class="form-field">
+                        <label class="form-label" for="password">Password</label>
+                        <div class="password-field">
+                            <input class="form-control auth-input" id="password" name="password" type="password"
+                                   autocomplete="current-password" maxlength="1024" placeholder="Enter your password" required>
+                            <button class="password-toggle" type="button" data-password-toggle
+                                    aria-controls="password" aria-pressed="false">Show</button>
+                        </div>
+                    </div>
+                    <p class="auth-message" id="login-message" role="status" aria-live="polite" aria-atomic="true"></p>
+                    <button class="button button-primary auth-submit" type="submit">
+                        <span class="submit-label">Sign in as Admin</span>
+                        <span class="loading-spinner" aria-hidden="true" hidden></span>
+                        <span class="submit-arrow" aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <p class="auth-switch">Signing in as a student? <a href="/login/student.html">Student login</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="auth-footer">
+        <div class="container auth-footer-inner">
+            <span>© <span data-current-year>2026</span> Library Management System</span>
+            <a href="/">Back to Home</a>
+        </div>
+    </footer>
+</body>
+</html>

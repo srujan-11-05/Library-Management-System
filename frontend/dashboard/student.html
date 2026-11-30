@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17172f">
+    <meta name="description" content="Your books, loans, fines and library account.">
+    <title>Student Dashboard | Library Management System</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="/css/student-dashboard.css">
+    <script src="/pwa.js" defer></script>
+    <script src="/js/student-dashboard.js" defer></script>
+</head>
+<body class="student-dashboard-page">
+    <a class="skip-link" href="#student-dashboard-content">Skip to dashboard</a>
+    <header class="student-topbar">
+        <div class="container student-topbar-inner">
+            <a class="brand auth-brand" href="/" aria-label="Library Management System home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none"><path d="M5 7.5A2.5 2.5 0 0 1 7.5 5H15v20H7.5A2.5 2.5 0 0 0 5 27.5v-20Z" fill="currentColor" opacity=".68"/><path d="M27 7.5A2.5 2.5 0 0 0 24.5 5H17v20h7.5a2.5 2.5 0 0 1 2.5 2.5v-20Z" fill="currentColor"/><path d="M16 8v17" stroke="#fff" stroke-linecap="round" stroke-width="1.5"/></svg>
+                </span>
+                <span class="brand-name">Library <span>Management System</span></span>
+            </a>
+            <div class="student-topbar-actions">
+                <span class="student-identity"><strong data-student-name>Student</strong><small data-student-usn></small></span>
+                <button class="button button-outline" type="button" data-logout>Sign out</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container student-dashboard-main" id="student-dashboard-content">
+        <div class="student-heading">
+            <div>
+                <span class="eyebrow eyebrow-light">YOUR LIBRARY</span>
+                <h1>Welcome back, <span data-heading-name>reader</span></h1>
+                <p>Keep track of your reading, loans and account activity.</p>
+            </div>
+            <span class="student-usn-chip">USN <strong data-heading-usn>—</strong></span>
+        </div>
+
+        <nav class="student-nav" aria-label="Student dashboard">
+            <button type="button" data-section-link="overview" aria-current="page">Overview</button>
+            <button type="button" data-section-link="catalogue">Book catalogue</button>
+            <button type="button" data-section-link="loans">My issued books</button>
+            <button type="button" data-section-link="fines">My fines</button>
+            <button type="button" data-section-link="notifications">Notifications</button>
+            <button type="button" data-section-link="profile">My profile</button>
+        </nav>
+
+        <div class="student-alert" data-dashboard-alert role="status" aria-live="polite" hidden></div>
+
+        <section class="student-section" data-section="overview" aria-labelledby="overview-title">
+            <div class="student-section-heading">
+                <div><span class="eyebrow eyebrow-light">AT A GLANCE</span><h2 id="overview-title">Your library summary</h2></div>
+            </div>
+            <div class="student-stat-grid">
+                <article class="student-stat-card"><span>Available book copies</span><strong data-stat="availableBooks">—</strong><small>Ready to borrow</small></article>
+                <article class="student-stat-card"><span>Currently issued</span><strong data-stat="issuedBooks">—</strong><small>Your active loans</small></article>
+                <article class="student-stat-card student-stat-alert"><span>Overdue books</span><strong data-stat="overdueBooks">—</strong><small>Return as soon as possible</small></article>
+                <article class="student-stat-card"><span>Outstanding fines</span><strong data-stat="outstandingFines">—</strong><small>Balance across your fines</small></article>
+            </div>
+            <div class="student-panel student-shortcuts">
+                <div><h2>Find your next read</h2><p>Browse available copies from the library catalogue.</p></div>
+                <button type="button" class="button button-primary" data-go-section="catalogue">Browse books <span aria-hidden="true">→</span></button>
+            </div>
+        </section>
+
+        <section class="student-section" data-section="catalogue" aria-labelledby="catalogue-title" hidden>
+            <div class="student-section-heading">
+                <div><span class="eyebrow eyebrow-light">EXPLORE</span><h2 id="catalogue-title">Book catalogue</h2><p>Search available books by title, author, ISBN or category.</p></div>
+            </div>
+            <div class="student-panel">
+                <div class="student-filter-row">
+                    <label class="student-field student-search-field"><span class="sr-only">Search catalogue</span><input class="form-control" type="search" data-book-search placeholder="Search title, author, ISBN or category"></label>
+                    <label class="student-field"><span class="sr-only">Filter by category</span><select class="form-control" data-category-filter><option value="">All categories</option></select></label>
+                </div>
+                <p class="student-result-count" data-book-count></p>
+                <div class="student-book-grid" data-book-list aria-live="polite"><p class="student-empty">Loading available books…</p></div>
+            </div>
+        </section>
+
+        <section class="student-section" data-section="loans" aria-labelledby="loans-title" hidden>
+            <div class="student-section-heading">
+                <div><span class="eyebrow eyebrow-light">YOUR READING</span><h2 id="loans-title">My issued books</h2><p>Only your currently active loans are shown here.</p></div>
+            </div>
+            <div class="student-panel student-table-wrap">
+                <table class="student-table">
+                    <thead><tr><th>Book</th><th>Issue date</th><th>Due date</th><th>Status</th></tr></thead>
+                    <tbody data-issue-list><tr><td colspan="4" class="student-empty">Loading your loans…</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="student-section" data-section="fines" aria-labelledby="fines-title" hidden>
+            <div class="student-section-heading">
+                <div><span class="eyebrow eyebrow-light">ACCOUNT BALANCE</span><h2 id="fines-title">My fines</h2><p>Review your fine balances and recorded payment history.</p></div>
+            </div>
+            <div class="student-fine-list" data-fine-list><p class="student-empty student-panel">Loading your fines…</p></div>
+        </section>
+
+        <section class="student-section" data-section="notifications" aria-labelledby="notifications-title" hidden>
+            <div class="student-section-heading">
+                <div><span class="eyebrow eyebrow-light">MESSAGES</span><h2 id="notifications-title">Notification history</h2><p>Notifications addressed to your student account.</p></div>
+            </div>
+            <div class="student-notification-list" data-notification-list><p class="student-empty student-panel">Loading notifications…</p></div>
+        </section>
+
+        <section class="student-section" data-section="profile" aria-labelledby="profile-title" hidden>
+            <div class="student-section-heading">
+                <div><span class="eyebrow eyebrow-light">YOUR DETAILS</span><h2 id="profile-title">My profile</h2><p>Update your contact details. USN and account security settings are managed separately.</p></div>
+            </div>
+            <form class="student-panel student-profile-form" data-profile-form>
+                <label class="student-field"><span>Full name</span><input class="form-control" name="fullName" maxlength="150" autocomplete="name" required></label>
+                <label class="student-field"><span>USN <small>Read-only</small></span><input class="form-control" name="usn" readonly aria-readonly="true"></label>
+                <label class="student-field"><span>Email address</span><input class="form-control" name="email" type="email" maxlength="254" autocomplete="email" required></label>
+                <label class="student-field"><span>Phone number</span><input class="form-control" name="phoneNumber" type="tel" maxlength="30" autocomplete="tel" required></label>
+                <div class="student-profile-actions"><button class="button button-primary" type="submit">Save profile</button><p data-profile-message role="status" aria-live="polite"></p></div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="auth-footer student-footer">
+        <div class="container auth-footer-inner">
+            <span>© <span data-current-year>2026</span> Library Management System</span>
+            <span>Read. Learn. Grow.</span>
+        </div>
+    </footer>
+</body>
+</html>
