@@ -1,4 +1,3 @@
-```dockerfile
 FROM maven:3.10-eclipse-temurin-25 AS build
 
 WORKDIR /project
@@ -24,4 +23,3 @@ ENV FRONTEND_DIR=/app/frontend
 EXPOSE 8080
 
 CMD ["java", "-cp", "/app/classes:/app/lib/*", "com.librarymanagement.LibraryServer"]
-```
