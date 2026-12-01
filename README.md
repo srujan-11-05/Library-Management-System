@@ -46,11 +46,19 @@ On desktop, run the app at `http://localhost:8080` and use Chrome's **Install Li
 
 Students sign in with their existing account and can view the available catalogue, their own active loans, fines and payment history, and notification history. The student API scopes personal data to the authenticated session; profile updates allow name, email and phone changes while keeping USN read-only. The dashboard uses the existing PostgreSQL tables and requires no schema migration.
 
-## Gmail SMTP foundation
+## Resend email delivery
 
-The backend's notification delivery service reads SMTP configuration from the process environment when explicitly constructed. Set `GMAIL_SMTP_HOST`, `GMAIL_SMTP_PORT`, `GMAIL_SMTP_USERNAME`, `GMAIL_SMTP_APP_PASSWORD`, `GMAIL_SMTP_AUTH`, and `GMAIL_SMTP_STARTTLS_ENABLE`. For Gmail, use `smtp.gmail.com`, port `587`, and `true` for authentication and STARTTLS. Use a Google App Password (with 2-Step Verification enabled), not the normal account password. Never commit the app password or place it in Java, frontend code, SQL, or database settings.
+The notification delivery service sends email using the Resend HTTPS API. Configure `RESEND_API_KEY` and `RESEND_FROM_EMAIL` in the hosting environment; if no sender is configured, the service uses Resend's `onboarding@resend.dev` test sender. The test sender has recipient restrictions; use a verified sending domain for normal production delivery. Keep the API key out of source control and logs.
 
-`LibraryServer` starts the notification generator on the existing scheduled executor. It performs an initial scan and then scans hourly for due-date reminders, overdue notices, and pending deliveries. Delivery is disabled by default: leave `EMAIL_DELIVERY_ENABLED` unset or set it to `false` to queue notifications without sending them. Set it to `true` only when you are ready for pending notifications to be delivered using the Gmail SMTP settings above. Registration confirmations, fine updates, and payment confirmations are queued by their corresponding database operations. Notification delivery status and history are visible in the Admin Dashboard.
+`LibraryServer` starts the notification generator on the existing scheduled executor. It performs an initial scan and then scans hourly for due-date reminders, overdue notices, and pending deliveries. Delivery remains disabled by default: leave `EMAIL_DELIVERY_ENABLED` unset or set it to `false` to queue notifications without sending them. Enable it only when Resend credentials and sender verification are configured. Registration confirmations, fine updates, and payment confirmations continue through the existing notification queue; status and history remain visible in the Admin Dashboard.
+
+For Render, set these environment variables in the service's **Environment** settings:
+
+- `RESEND_API_KEY` — your Resend API key.
+- `RESEND_FROM_EMAIL` — `onboarding@resend.dev` for restricted test sending, or an address on your verified domain.
+- `EMAIL_DELIVERY_ENABLED` — `true` to enable scheduled notification delivery.
+
+Do not paste the API key into chat, source code, or Git-tracked files.
 
 Run the focused authentication and session tests with:
 

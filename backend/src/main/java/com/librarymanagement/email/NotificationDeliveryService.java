@@ -24,7 +24,7 @@ public final class NotificationDeliveryService {
     public NotificationDeliveryService() {
         this(
                 new EmailNotificationDeliveryDAO(),
-                () -> new GmailEmailService(GmailSmtpConfig.fromEnvironment()),
+                () -> new ResendEmailService(),
                 EmailDeliverySettings.isEnabled()
         );
     }
