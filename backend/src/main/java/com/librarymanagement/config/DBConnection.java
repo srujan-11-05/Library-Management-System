@@ -37,7 +37,8 @@ public final class DBConnection {
 
         String username = requiredEnvironmentVariable("DB_USERNAME");
         String password = requiredEnvironmentVariable("DB_PASSWORD");
-
+        System.out.println("Database username configured: " + username);
+        System.out.println("Database host configured: " + jdbcUrl);
         try {
             Class.forName("org.postgresql.Driver");
         } catch (ClassNotFoundException exception) {
