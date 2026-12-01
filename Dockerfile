@@ -1,11 +1,15 @@
+```dockerfile
 FROM maven:3.10-eclipse-temurin-25 AS build
 
 WORKDIR /project
 
 COPY backend/pom.xml backend/pom.xml
 COPY backend/src backend/src
+COPY frontend frontend
 
-RUN mvn -f backend/pom.xml clean package dependency:copy-dependencies -DincludeScope=runtime
+WORKDIR /project/backend
+
+RUN mvn clean package dependency:copy-dependencies -DincludeScope=runtime
 
 FROM eclipse-temurin:25-jre-noble
 
@@ -20,3 +24,4 @@ ENV FRONTEND_DIR=/app/frontend
 EXPOSE 8080
 
 CMD ["java", "-cp", "/app/classes:/app/lib/*", "com.librarymanagement.LibraryServer"]
+```
