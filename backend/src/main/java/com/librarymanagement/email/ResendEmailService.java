@@ -2,6 +2,7 @@ package com.librarymanagement.email;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+
 import jakarta.mail.MessagingException;
 
 import java.io.IOException;
@@ -91,20 +92,20 @@ public final class ResendEmailService implements EmailSender {
             String htmlBody
     ) throws MessagingException {
 
-        // Validate API key
+        // Validate API key.
         if (apiKey == null || apiKey.isBlank()) {
             throw new MessagingException(
                     "RESEND_API_KEY environment variable is missing."
             );
         }
 
-        // Validate sender
+        // Validate sender.
         validateEmail(fromEmail, "Sender");
 
-        // Validate recipient
+        // Validate recipient.
         validateEmail(recipient, "Recipient");
 
-        // Validate subject
+        // Validate subject.
         if (subject == null || subject.isBlank()
                 || subject.contains("\r")
                 || subject.contains("\n")) {
@@ -114,7 +115,7 @@ public final class ResendEmailService implements EmailSender {
             );
         }
 
-        // Validate email body
+        // Validate email body.
         if (plainTextBody == null || plainTextBody.isBlank()
                 || htmlBody == null || htmlBody.isBlank()) {
 
@@ -123,7 +124,7 @@ public final class ResendEmailService implements EmailSender {
             );
         }
 
-        // Create JSON payload
+        // Create JSON payload.
         ObjectNode payload = JSON.createObjectNode();
 
         payload.put("from", fromEmail);
@@ -139,7 +140,7 @@ public final class ResendEmailService implements EmailSender {
 
         try {
 
-            // Build HTTP request
+            // Build HTTP request.
             HttpRequest request = HttpRequest.newBuilder(endpoint)
                     .timeout(requestTimeout)
                     .header(
@@ -157,22 +158,20 @@ public final class ResendEmailService implements EmailSender {
                     )
                     .build();
 
-            // Send request and capture response body
+            // Send request.
             HttpResponse<String> response =
                     httpClient.send(
                             request,
                             HttpResponse.BodyHandlers.ofString()
                     );
 
-            // Check response status
+            // Check response status without exposing the response body.
             if (response.statusCode() < 200
                     || response.statusCode() >= 300) {
 
                 throw new MessagingException(
                         "Resend API failed. HTTP Status: "
                                 + response.statusCode()
-                                + ". Response: "
-                                + response.body()
                 );
             }
 
@@ -193,8 +192,7 @@ public final class ResendEmailService implements EmailSender {
         } catch (IOException exception) {
 
             throw new MessagingException(
-                    "Resend network or timeout error: "
-                            + exception.getMessage(),
+                    "Resend network or timeout error.",
                     exception
             );
         }

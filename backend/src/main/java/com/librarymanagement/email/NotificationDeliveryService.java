@@ -160,9 +160,9 @@ public final class NotificationDeliveryService {
 
             logRootCause(exception);
 
+            // Store only a generic message in the database.
             return DeliveryOutcome.failure(
-                    "Email delivery failed (MessagingException): "
-                            + safeMessage(exception)
+                    "Email delivery failed (MessagingException)."
             );
 
         } catch (RuntimeException exception) {
@@ -176,9 +176,9 @@ public final class NotificationDeliveryService {
 
             logRootCause(exception);
 
+            // Do not expose internal exception details.
             return DeliveryOutcome.failure(
-                    "Unexpected email delivery error: "
-                            + safeMessage(exception)
+                    "Unexpected email delivery error."
             );
         }
     }
@@ -202,19 +202,7 @@ public final class NotificationDeliveryService {
         );
     }
 
-    private static String safeMessage(Throwable exception) {
-
-        String message = exception.getMessage();
-
-        if (message == null || message.isBlank()) {
-            return exception.getClass().getSimpleName();
-        }
-
-        return message;
-    }
-
     private static String escapeHtml(String text) {
-
         return text.replace("&", "&amp;")
                 .replace("<", "&lt;")
                 .replace(">", "&gt;")
