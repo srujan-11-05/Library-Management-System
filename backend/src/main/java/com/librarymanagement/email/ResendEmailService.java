@@ -16,12 +16,22 @@ import java.util.Objects;
 import java.util.regex.Pattern;
 
 public final class ResendEmailService implements EmailSender {
-    private static final URI RESEND_ENDPOINT = URI.create("https://api.resend.com/emails");
-    private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(5);
-    private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(15);
-    private static final String DEFAULT_FROM_EMAIL = "onboarding@resend.dev";
+
+    private static final URI RESEND_ENDPOINT =
+            URI.create("https://api.resend.com/emails");
+
+    private static final Duration CONNECT_TIMEOUT =
+            Duration.ofSeconds(5);
+
+    private static final Duration REQUEST_TIMEOUT =
+            Duration.ofSeconds(15);
+
+    private static final String DEFAULT_FROM_EMAIL =
+            "onboarding@resend.dev";
+
     private static final Pattern EMAIL_PATTERN =
             Pattern.compile("^[^\\s@<>]+@[^\\s@<>]+\\.[^\\s@<>]+$");
+
     private static final ObjectMapper JSON = new ObjectMapper();
 
     private final HttpClient httpClient;
@@ -32,7 +42,9 @@ public final class ResendEmailService implements EmailSender {
 
     public ResendEmailService() {
         this(
-                HttpClient.newBuilder().connectTimeout(CONNECT_TIMEOUT).build(),
+                HttpClient.newBuilder()
+                        .connectTimeout(CONNECT_TIMEOUT)
+                        .build(),
                 System.getenv(),
                 RESEND_ENDPOINT,
                 REQUEST_TIMEOUT
@@ -48,7 +60,10 @@ public final class ResendEmailService implements EmailSender {
         this(
                 httpClient,
                 environment.get("RESEND_API_KEY"),
-                environment.getOrDefault("RESEND_FROM_EMAIL", DEFAULT_FROM_EMAIL),
+                environment.getOrDefault(
+                        "RESEND_FROM_EMAIL",
+                        DEFAULT_FROM_EMAIL
+                ),
                 endpoint,
                 requestTimeout
         );
@@ -69,58 +84,134 @@ public final class ResendEmailService implements EmailSender {
     }
 
     @Override
-    public void send(String recipient, String subject, String plainTextBody, String htmlBody)
-            throws MessagingException {
+    public void send(
+            String recipient,
+            String subject,
+            String plainTextBody,
+            String htmlBody
+    ) throws MessagingException {
+
+        // Validate API key
         if (apiKey == null || apiKey.isBlank()) {
-            throw new MessagingException("RESEND_API_KEY environment variable is required.");
-        }
-        validateEmail(fromEmail, "Sender");
-        validateEmail(recipient, "Recipient");
-        if (subject == null || subject.isBlank() || subject.contains("\r") || subject.contains("\n")) {
-            throw new MessagingException("Email subject is empty or contains invalid line breaks.");
-        }
-        if (plainTextBody == null || plainTextBody.isBlank()
-                || htmlBody == null || htmlBody.isBlank()) {
-            throw new MessagingException("Both plain-text and HTML email bodies are required.");
+            throw new MessagingException(
+                    "RESEND_API_KEY environment variable is missing."
+            );
         }
 
+        // Validate sender
+        validateEmail(fromEmail, "Sender");
+
+        // Validate recipient
+        validateEmail(recipient, "Recipient");
+
+        // Validate subject
+        if (subject == null || subject.isBlank()
+                || subject.contains("\r")
+                || subject.contains("\n")) {
+
+            throw new MessagingException(
+                    "Email subject is invalid."
+            );
+        }
+
+        // Validate email body
+        if (plainTextBody == null || plainTextBody.isBlank()
+                || htmlBody == null || htmlBody.isBlank()) {
+
+            throw new MessagingException(
+                    "Email body cannot be empty."
+            );
+        }
+
+        // Create JSON payload
         ObjectNode payload = JSON.createObjectNode();
+
         payload.put("from", fromEmail);
-        payload.set("to", JSON.valueToTree(List.of(recipient)));
+
+        payload.set(
+                "to",
+                JSON.valueToTree(List.of(recipient))
+        );
+
         payload.put("subject", subject);
         payload.put("text", plainTextBody);
         payload.put("html", htmlBody);
 
-        HttpRequest request;
         try {
-            request = HttpRequest.newBuilder(endpoint)
-                    .timeout(requestTimeout)
-                    .header("Authorization", "Bearer " + apiKey)
-                    .header("Content-Type", "application/json")
-                    .POST(HttpRequest.BodyPublishers.ofByteArray(JSON.writeValueAsBytes(payload)))
-                    .build();
-        } catch (IOException | IllegalArgumentException exception) {
-            throw new MessagingException("Could not prepare the Resend API request.", exception);
-        }
 
-        try {
-            HttpResponse<Void> response = httpClient.send(request, HttpResponse.BodyHandlers.discarding());
-            if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            // Build HTTP request
+            HttpRequest request = HttpRequest.newBuilder(endpoint)
+                    .timeout(requestTimeout)
+                    .header(
+                            "Authorization",
+                            "Bearer " + apiKey
+                    )
+                    .header(
+                            "Content-Type",
+                            "application/json"
+                    )
+                    .POST(
+                            HttpRequest.BodyPublishers.ofByteArray(
+                                    JSON.writeValueAsBytes(payload)
+                            )
+                    )
+                    .build();
+
+            // Send request and capture response body
+            HttpResponse<String> response =
+                    httpClient.send(
+                            request,
+                            HttpResponse.BodyHandlers.ofString()
+                    );
+
+            // Check response status
+            if (response.statusCode() < 200
+                    || response.statusCode() >= 300) {
+
                 throw new MessagingException(
-                        "Resend API request failed with HTTP status " + response.statusCode() + "."
+                        "Resend API failed. HTTP Status: "
+                                + response.statusCode()
+                                + ". Response: "
+                                + response.body()
                 );
             }
+
+            System.out.println(
+                    "Email successfully accepted by Resend for: "
+                            + recipient
+            );
+
         } catch (InterruptedException exception) {
+
             Thread.currentThread().interrupt();
-            throw new MessagingException("Resend API request was interrupted.", exception);
+
+            throw new MessagingException(
+                    "Resend request was interrupted.",
+                    exception
+            );
+
         } catch (IOException exception) {
-            throw new MessagingException("Resend API request failed due to a network or timeout error.", exception);
+
+            throw new MessagingException(
+                    "Resend network or timeout error: "
+                            + exception.getMessage(),
+                    exception
+            );
         }
     }
 
-    private static void validateEmail(String email, String label) throws MessagingException {
-        if (email == null || email.length() > 254 || !EMAIL_PATTERN.matcher(email).matches()) {
-            throw new MessagingException(label + " email address is invalid.");
+    private static void validateEmail(
+            String email,
+            String label
+    ) throws MessagingException {
+
+        if (email == null
+                || email.length() > 254
+                || !EMAIL_PATTERN.matcher(email).matches()) {
+
+            throw new MessagingException(
+                    label + " email address is invalid."
+            );
         }
     }
 }
